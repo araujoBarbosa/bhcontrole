@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>BH Controle - Solicitação</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --fundo: #0a0f1c;
+      --card: rgba(15, 23, 42, 0.55);
+      --borda: rgba(255, 255, 255, 0.08);
+      --texto: #e5e7eb;
+      --texto-suave: #9ca3af;
+      --primaria: #3b82f6;
+      --primaria-escura: #2563eb;
+      --sucesso: #10b981;
+      --radius: 18px;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      --blur: blur(16px);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", system-ui;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, #0a0f1c 60%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      color: var(--texto);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--borda);
+      backdrop-filter: var(--blur);
+      padding: 28px 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      animation: fade 0.35s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 13px;
+      color: var(--texto-suave);
+      margin-bottom: 24px;
+    }
+
+    /* --- Floating Label --- */
+    .grupo {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .grupo input,
+    .grupo select,
+    .grupo textarea {
+      width: 100%;
+      padding: 12px 12px 12px;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--borda);
+      color: var(--texto);
+      border-radius: 12px;
+      outline: none;
+      transition: 0.25s;
+      resize: none;
+    }
+
+    .grupo textarea {
+      height: 100px;
+    }
+
+    .grupo label {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--texto-suave);
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    .grupo input:focus,
+    .grupo select:focus,
+    .grupo textarea:focus {
+      border-color: var(--primaria);
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.35);
+    }
+
+    .grupo input:focus+label,
+    .grupo select:focus+label,
+    .grupo textarea:focus+label,
+    .grupo input:not(:placeholder-shown)+label,
+    .grupo textarea:not(:placeholder-shown)+label {
+      top: -8px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0 6px;
+      font-size: 11px;
+      color: var(--primaria);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primaria), var(--primaria-escura));
+      border: none;
+      border-radius: 999px;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 15px 35px rgba(59, 130, 246, 0.35);
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .msg-sucesso {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: var(--sucesso);
+      font-size: 14px;
+      display: none;
+      animation: fade 0.35s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Solicitação</h2>
+    <p>Registre uma folga (BH) ou hora extra.</p>
+
+    <form id="solicitacaoForm">
+
+      <div class="grupo">
+        <input type="text" id="tipo" placeholder=" " list="tipos">
+        <label for="tipo">Tipo da solicitação</label>
+        <datalist id="tipos">
+          <option value="Solicitação de folga (BH)">
+          <option value="Solicitação de hora extra">
+        </datalist>
+      </div>
+
+      <div class="grupo">
+        <input type="date" id="data" placeholder=" ">
+        <label for="data">Data</label>
+      </div>
+
+      <div class="grupo">
+        <input type="time" id="quantidade" placeholder=" " step="900">
+        <label for="quantidade">Quantidade de horas</label>
+      </div>
+
+      <div class="grupo">
+        <textarea id="motivo" placeholder=" "></textarea>
+        <label for="motivo">Motivo</label>
+      </div>
+
+      <button type="submit" class="btn" id="btnEnviar">Enviar solicitação</button>
+
+      <div class="msg-sucesso" id="msgSucesso">
+        ✔ Solicitação enviada com sucesso!
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("solicitacaoForm");
+    const btn = document.getElementById("btnEnviar");
+    const msg = document.getElementById("msgSucesso");
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
+  <script>
+    const form = document.getElementById("solicitacaoForm");
+    const btn = document.getElementById("btnEnviar");
+    const msg = document.getElementById("msgSucesso");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const matricula = (localStorage.getItem("matriculaAtual") || "").trim();
+      const tipo = document.getElementById("tipo").value.trim();
+      const data = document.getElementById("data").value;
+      const horas = document.getElementById("quantidade").value;
+      const motivo = document.getElementById("motivo").value.trim();
+
+      if (!tipo || !data || !horas || !motivo) {
+        alert("Preencha todos os campos antes de enviar.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+      msg.style.display = "none";
+
+      try {
+        const supabase = window.supabaseClient;
+
+        const { error } = await supabase
+          .from("solicitacoes")
+          .insert([{
+            matricula: matricula || "AGENTE-SEM-LOGIN",
+            tipo,
+            data,
+            horas,
+            motivo,
+            status: "pendente"
+          }]);
+
+        if (error) {
+          console.error(error);
+          alert("Ocorreu um erro ao enviar a solicitação. Tente novamente.");
+        } else {
+          msg.style.display = "block";
+          form.reset();
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Erro inesperado. Verifique sua conexão.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enviar solicitação";
+      }
+    });
+  </script>
+
+</body>
+
+</html>

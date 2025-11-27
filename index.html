@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BH Controle - Login Líder</title>
+
+  <style>
+    :root {
+      --gold-1: #facc15;
+      --gold-2: #eab308;
+      --gold-3: #ca8a04;
+      --gold-shadow: rgba(234, 179, 8, 0.55);
+      --texto: #f3f4f6;
+      --suave: #9ca3af;
+
+      /* Variáveis dinâmicas para troca de tema */
+      --color-primary: #fbbf24;
+      --color-primary-glow: #fcd34d;
+      --color-bg: radial-gradient(circle at top, #2b1d00, #0a0800);
+      --color-card: rgba(40, 30, 0, 0.7);
+      --color-shadow: 0 0 40px rgba(255, 200, 60, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--color-bg);
+      display: flex;
+      justify-content: center;
+      padding: 40px 14px;
+      color: var(--texto);
+      transition: background 0.4s ease;
+    }
+
+    /* Fundo decorativo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--color-shadow);
+      filter: blur(60px);
+      z-index: -1;
+      transition: background 0.4s ease;
+    }
+
+    /* Card principal */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--color-card);
+      backdrop-filter: blur(15px);
+      padding: 34px 26px;
+      border-radius: 22px;
+      border: 1px solid var(--color-primary);
+      box-shadow: var(--color-shadow);
+      animation: cardShow 0.6s ease-out;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    @keyframes cardShow {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Ícone com aura */
+    .logo {
+      width: 86px;
+      height: 86px;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, var(--color-primary), var(--color-primary-glow));
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: #000;
+      box-shadow: var(--color-shadow);
+      animation: pulsar 3s infinite ease-in-out;
+      transition: all 0.4s ease;
+    }
+
+    @keyframes pulsar {
+      0% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1.06);
+      }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 13px;
+      color: var(--suave);
+      margin-bottom: 26px;
+    }
+
+    /* Seleção de Perfil */
+    .perfil-box {
+      display: flex;
+      padding: 4px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--color-primary);
+      transition: border 0.4s ease;
+    }
+
+    .perfil-btn {
+      flex: 1;
+      padding: 10px 0;
+      background: transparent;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      color: var(--suave);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      align-items: center;
+      transition: .25s;
+    }
+
+    .perfil-btn.active {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-glow));
+      color: #000;
+      font-weight: 600;
+      box-shadow: var(--color-shadow);
+      transition: all 0.3s ease;
+    }
+
+    /* Inputs */
+    label {
+      display: block;
+      color: var(--suave);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--texto);
+      margin-bottom: 16px;
+      font-size: 15px;
+      outline: none;
+      transition: .25s;
+    }
+
+    .input:focus {
+      border-color: var(--color-primary);
+      box-shadow: var(--color-shadow);
+      transition: all 0.3s ease;
+    }
+
+    /* Botão */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #000;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-glow));
+      box-shadow: var(--color-shadow);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.1);
+    }
+
+    .vm-info {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      font-size: 11px;
+      color: #ffffff;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      font-weight: 500;
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="vm-info">VM-L9</div>
+
+    <div class="logo">🧭</div>
+
+    <h1>BH Controle</h1>
+    <h2 id="tituloPainel">Painel do Agente</h2>
+
+    <div class="perfil-box">
+      <button class="perfil-btn" id="agenteBtn">🧍 Agente</button>
+      <button class="perfil-btn active" id="liderBtn">🧭 Líder</button>
+    </div>
+
+    <label>Matrícula</label>
+    <input type="text" class="input" placeholder="Ex: L001" id="matricula">
+
+    <label>Senha</label>
+    <input type="password" class="input" placeholder="Digite sua senha" id="senha">
+
+    <button class="btn">Entrar</button>
+
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const agenteBtn = document.getElementById("agenteBtn");
+    const liderBtn = document.getElementById("liderBtn");
+    const btnEntrar = document.querySelector(".btn");
+    const inputMatricula = document.getElementById("matricula");
+    const tituloPainel = document.getElementById("tituloPainel");
+
+    function aplicarTemaAgente() {
+      root.style.setProperty("--color-primary", "#7c3aed");
+      root.style.setProperty("--color-primary-glow", "#a855f7");
+      root.style.setProperty("--color-bg", "radial-gradient(circle at top, #1a0b2e, #0a0014)");
+      root.style.setProperty("--color-card", "rgba(20, 0, 40, 0.7)");
+      root.style.setProperty("--color-shadow", "0 0 40px rgba(160, 80, 255, 0.5)");
+    }
+
+    function aplicarTemaLider() {
+      root.style.setProperty("--color-primary", "#fbbf24");
+      root.style.setProperty("--color-primary-glow", "#fcd34d");
+      root.style.setProperty("--color-bg", "radial-gradient(circle at top, #2b1d00, #0a0800)");
+      root.style.setProperty("--color-card", "rgba(40, 30, 0, 0.7)");
+      root.style.setProperty("--color-shadow", "0 0 40px rgba(255, 200, 60, 0.45)");
+    }
+
+    agenteBtn.addEventListener("click", () => {
+      aplicarTemaAgente();
+      tituloPainel.textContent = "Painel do Agente";
+      agenteBtn.classList.add("active");
+      liderBtn.classList.remove("active");
+    });
+
+    liderBtn.addEventListener("click", () => {
+      aplicarTemaLider();
+      tituloPainel.textContent = "Painel do Líder";
+      liderBtn.classList.add("active");
+      agenteBtn.classList.remove("active");
+    });
+
+    // Redirecionamento ao clicar em Entrar
+    btnEntrar.addEventListener("click", () => {
+      const matricula = (inputMatricula.value || "").trim();
+
+      if (!matricula) {
+        alert("Digite sua matrícula.");
+        return;
+      }
+
+      localStorage.setItem("matriculaAtual", matricula);
+
+      const agenteAtivo = agenteBtn.classList.contains("active");
+      window.location.href = agenteAtivo ? "agente.html" : "lider.html";
+    });
+
+    // Inicializar com tema do Agente (tema padrão roxo)
+    aplicarTemaAgente();
+  </script>
+
+</body>
+
+</html>

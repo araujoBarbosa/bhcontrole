@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>BH Controle - Painel do Líder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --cor-fundo: #020617;
+      --cor-fundo-card: #020617;
+      --cor-fundo-card-alt: #0b1220;
+      --cor-primaria: #2563eb;
+      --cor-primaria-escura: #1d4ed8;
+      --cor-acento: #facc15;
+      --cor-texto: #e5e7eb;
+      --cor-texto-suave: #9ca3af;
+      --cor-borda: #1f2937;
+      --radius-card: 16px;
+      --shadow-card: 0 18px 35px rgba(15, 23, 42, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 50%, #000 100%);
+      color: var(--cor-texto);
+      display: flex;
+    }
+
+    .layout {
+      display: flex;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(180deg, #020617, #030712, #020617);
+      border-right: 1px solid var(--cor-borda);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 20%, #60a5fa, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .logo-text h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .logo-text span {
+      font-size: 11px;
+      color: var(--cor-texto-suave);
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-titulo {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cor-texto-suave);
+      margin-bottom: 4px;
+    }
+
+    .menu-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--cor-texto-suave);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .menu-btn span.icone {
+      font-size: 16px;
+    }
+
+    .menu-btn.ativo {
+      background: rgba(37, 99, 235, 0.18);
+      color: #e5edff;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.6);
+    }
+
+    .menu-btn:hover:not(.ativo) {
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .user-box {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.24), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(37, 99, 235, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid rgba(250, 204, 21, 0.8);
+      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-info .nome {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .user-info .cargo {
+      font-size: 11px;
+      color: var(--cor-texto-suave);
+    }
+
+    .user-status {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .user-status span.bolinha {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .conteudo {
+      flex: 1;
+      padding: 18px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topo-esquerda h2 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .topo-esquerda p {
+      font-size: 13px;
+      color: var(--cor-texto-suave);
+    }
+
+    .topo-direita {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filtro-select {
+      background: #020617;
+      border-radius: 999px;
+      border: 1px solid var(--cor-borda);
+      padding: 7px 12px;
+      color: var(--cor-texto);
+      font-size: 13px;
+    }
+
+    .btn-acao {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 25px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-acao span.icone {
+      font-size: 15px;
+    }
+
+    .cards-resumo {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(15, 23, 42, 0.9);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.22), transparent 60%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .card-conteudo {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-titulo {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cor-texto-suave);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-titulo .ponto {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.9);
+    }
+
+    .card-valor {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-legenda {
+      font-size: 12px;
+      color: var(--cor-texto-suave);
+    }
+
+    .card-tag {
+      display: inline-flex;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.15);
+      border: 1px solid rgba(22, 163, 74, 0.6);
+      font-size: 11px;
+      color: #bbf7d0;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .grid-principal {
+      display: grid;
+      grid-template-columns: 2.1fr 1.2fr;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .card-full {
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.92), #020617);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--cor-borda);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-header h3 {
+      font-size: 15px;
+    }
+
+    .card-header span {
+      font-size: 11px;
+      color: var(--cor-texto-suave);
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.75);
+      font-size: 11px;
+      color: var(--cor-texto-suave);
+    }
+
+    .tabela {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+
+    .tabela thead {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .tabela th,
+    .tabela td {
+      padding: 8px 6px;
+      text-align: left;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+    }
+
+    .tabela th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cor-texto-suave);
+    }
+
+    .tabela tbody tr:hover {
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .badge-status {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-status.pendente {
+      background: rgba(250, 204, 21, 0.12);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.6);
+    }
+
+    .badge-status.aprovado {
+      background: rgba(22, 163, 74, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(22, 163, 74, 0.8);
+    }
+
+    .ranking-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .ranking-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      padding: 8px 9px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .ranking-esquerda {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ranking-posicao {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(37, 99, 235, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .ranking-info .estacao {
+      font-size: 13px;
+    }
+
+    .ranking-info .detalhe {
+      font-size: 11px;
+      color: var(--cor-texto-suave);
+    }
+
+    .ranking-metricas {
+      text-align: right;
+      font-size: 12px;
+    }
+
+    .ranking-metricas span {
+      display: block;
+    }
+
+    .ranking-metricas .disciplina {
+      color: #4ade80;
+      font-size: 11px;
+    }
+
+    .destaque-card {
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(250, 204, 21, 0.14), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(250, 204, 21, 0.75);
+    }
+
+    .destaque-topo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .destaque-icone {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .destaque-textos strong {
+      font-size: 13px;
+    }
+
+    .destaque-textos span {
+      font-size: 11px;
+      color: var(--cor-texto-suave);
+    }
+
+    .destaque-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    .destaque-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .destaque-esq {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .destaque-medalha {
+      font-size: 16px;
+    }
+
+    .destaque-nome {
+      font-weight: 500;
+    }
+
+    .destaque-estacao {
+      font-size: 11px;
+      color: var(--cor-texto-suave);
+    }
+
+    .destaque-pontos {
+      font-size: 12px;
+      color: #bbf7d0;
+    }
+
+    @media (max-width: 960px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+      }
+
+      .menu {
+        flex: 1;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .menu-btn {
+        flex: 1 1 45%;
+        font-size: 12px;
+      }
+
+      .user-box {
+        display: none;
+      }
+
+      .conteudo {
+        padding: 12px;
+      }
+
+      .cards-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-principal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-resumo {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-mini {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--cor-texto);
+      font-size: 12px;
+      cursor: pointer;
+      margin-right: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: rgba(148, 163, 184, 0.9);
+    }
+
+    .btn-mini.aprovar {
+      border-color: rgba(22, 163, 74, 0.8);
+      color: #4ade80;
+    }
+
+    .btn-mini.aprovar:hover {
+      background: rgba(22, 163, 74, 0.15);
+    }
+
+    .btn-mini.reprovar {
+      border-color: rgba(239, 68, 68, 0.8);
+      color: #fca5a5;
+    }
+
+    .btn-mini.reprovar:hover {
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    /* ===== POPUP ===== */
+    .popup-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .popup-card {
+      background: rgba(15, 23, 42, 0.85);
+      padding: 22px;
+      width: 90%;
+      max-width: 340px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      animation: popupShow .25s ease;
+    }
+
+    @keyframes popupShow {
+      from {
+        opacity: 0;
+        transform: scale(.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .popup-card h3 {
+      margin-bottom: 6px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .popup-card p {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    .popup-acoes {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .popup-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .popup-btn.cancelar {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ccc;
+    }
+
+    .popup-btn.confirmar {
+      background: #2563eb;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">⏱️</div>
+        <div class="logo-text">
+          <h1>BH Controle</h1>
+          <span>Gestão de Banco de Horas</span>
+        </div>
+      </div>
+
+      <div class="menu">
+        <span class="menu-titulo">Visão Geral</span>
+        <button class="menu-btn ativo">
+          <span class="icone">📊</span>
+          Dashboard
+        </button>
+        <button class="menu-btn">
+          <span class="icone">✅</span>
+          Aprovar solicitações
+        </button>
+        <button class="menu-btn">
+          <span class="icone">🏆</span>
+          Ranking por estação
+        </button>
+        <button class="menu-btn">
+          <span class="icone">📄</span>
+          Relatórios
+        </button>
+        <button class="menu-btn">
+          <span class="icone">⚙️</span>
+          Configurações
+        </button>
+      </div>
+
+      <div class="user-box">
+        <div class="user-avatar">L</div>
+        <div class="user-info">
+          <div class="nome">Líder Operacional</div>
+          <div class="cargo">Estação Santo Amaro</div>
+          <div class="user-status">
+            <span class="bolinha"></span> Painel do líder
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo -->
+    <main class="conteudo">
+      <div class="topo">
+        <div class="topo-esquerda">
+          <h2>Visão geral - Banco de Horas</h2>
+          <p>Acompanhe solicitações, ranking das estações e destaques do mês.</p>
+        </div>
+        <div class="topo-direita">
+          <select class="filtro-select">
+            <option>Competência: Novembro/2025</option>
+            <option>Outubro/2025</option>
+            <option>Setembro/2025</option>
+          </select>
+          <button class="btn-acao">
+            <span class="icone">⬇️</span>
+            Exportar relatório
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards resumo -->
+      <section class="cards-resumo">
+        <article class="card">
+          <div class="card-conteudo">
+            <div class="card-titulo">
+              <span class="ponto"></span>
+              Colaboradores ativos
+            </div>
+            <div class="card-valor">48</div>
+            <div class="card-legenda">Cadastrados nas estações sob sua liderança.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-conteudo">
+            <div class="card-titulo">
+              <span class="ponto"></span>
+              Solicitações pendentes
+            </div>
+            <div class="card-valor">7</div>
+            <div class="card-legenda">Aguardando análise de banco de horas.</div>
+            <div class="card-tag">+3 hoje</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-conteudo">
+            <div class="card-titulo">
+              <span class="ponto"></span>
+              Horas aprovadas no mês
+            </div>
+            <div class="card-valor">92h</div>
+            <div class="card-legenda">Considerando todas as estações.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-conteudo">
+            <div class="card-titulo">
+              <span class="ponto"></span>
+              Índice de disciplina
+            </div>
+            <div class="card-valor">94%</div>
+            <div class="card-legenda">Colaboradores lançando horas em dia.</div>
+            <div class="card-tag">
+              🔰 Selo de Eficiência
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Grid principal -->
+      <section class="grid-principal">
+        <!-- Coluna esquerda: tabela -->
+        <article class="card-full">
+          <div class="card-header">
+            <div>
+              <h3>Solicitações recentes</h3>
+              <span>Últimos lançamentos de banco de horas para análise.</span>
+            </div>
+            <div class="pill">Ordenado por data</div>
+          </div>
+
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Colaborador</th>
+                <th>Estação</th>
+                <th>Tipo</th>
+                <th>Horas</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Maria Silva</td>
+                <td>Santo Amaro</td>
+                <td>Extra</td>
+                <td>3h</td>
+                <td>
+                  <span class="badge-status pendente">Pendente</span>
+                </td>
+                <td>
+                  <button class="btn-mini aprovar">Aprovar</button>
+                  <button class="btn-mini reprovar">Reprovar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>João Santos</td>
+                <td>Pinheiros</td>
+                <td>Compensação</td>
+                <td>2h</td>
+                <td>
+                  <span class="badge-status aprovado">Aprovado</span>
+                </td>
+                <td>
+                  <button class="btn-mini">Detalhes</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Ana Souza</td>
+                <td>Vila Olímpia</td>
+                <td>Extra</td>
+                <td>4h</td>
+                <td>
+                  <span class="badge-status pendente">Pendente</span>
+                </td>
+                <td>
+                  <button class="btn-mini aprovar">Aprovar</button>
+                  <button class="btn-mini reprovar">Reprovar</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Carlos Lima</td>
+                <td>Grajaú</td>
+                <td>Compensação</td>
+                <td>1h30</td>
+                <td>
+                  <span class="badge-status aprovado">Aprovado</span>
+                </td>
+                <td>
+                  <button class="btn-mini">Detalhes</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Coluna direita: ranking + destaque -->
+        <article class="card-full">
+          <div class="card-header">
+            <div>
+              <h3>Ranking por estação</h3>
+              <span>Baseado na disciplina de lançamento de horas.</span>
+            </div>
+            <div class="pill">Atualizado diariamente</div>
+          </div>
+
+          <div class="ranking-lista">
+
+            <div class="ranking-item">
+              <div class="ranking-esquerda">
+                <div class="ranking-posicao">1º</div>
+                <div class="ranking-info">
+                  <span class="estacao">Santo Amaro</span>
+                  <span class="detalhe">52 lançamentos / 0 atrasos</span>
+                </div>
+              </div>
+              <div class="ranking-metricas">
+                <span>Disciplina</span>
+                <span class="disciplina">98%</span>
+              </div>
+            </div>
+
+            <div class="ranking-item">
+              <div class="ranking-esquerda">
+                <div class="ranking-posicao">2º</div>
+                <div class="ranking-info">
+                  <span class="estacao">Pinheiros</span>
+                  <span class="detalhe">44 lançamentos / 1 atraso</span>
+                </div>
+              </div>
+              <div class="ranking-metricas">
+                <span>Disciplina</span>
+                <span class="disciplina">94%</span>
+              </div>
+            </div>
+
+            <div class="ranking-item">
+              <div class="ranking-esquerda">
+                <div class="ranking-posicao">3º</div>
+                <div class="ranking-info">
+                  <span class="estacao">Vila Olímpia</span>
+                  <span class="detalhe">39 lançamentos / 3 atrasos</span>
+                </div>
+              </div>
+              <div class="ranking-metricas">
+                <span>Disciplina</span>
+                <span class="disciplina">89%</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Destaque do mês / Selo de eficiência -->
+          <div class="destaque-card">
+            <div class="destaque-topo">
+              <div class="destaque-icone">🏅</div>
+              <div class="destaque-textos">
+                <strong>Destaque do mês</strong><br>
+                <span>Selo de Eficiência para colaboradores com disciplina exemplar.</span>
+              </div>
+            </div>
+
+            <div class="destaque-lista">
+              <div class="destaque-item">
+                <div class="destaque-esq">
+                  <span class="destaque-medalha">🥇</span>
+                  <div>
+                    <div class="destaque-nome">Maria Silva</div>
+                    <div class="destaque-estacao">Santo Amaro</div>
+                  </div>
+                </div>
+                <div class="destaque-pontos">0 atrasos • 18 lançamentos</div>
+              </div>
+
+              <div class="destaque-item">
+                <div class="destaque-esq">
+                  <span class="destaque-medalha">🥈</span>
+                  <div>
+                    <div class="destaque-nome">João Santos</div>
+                    <div class="destaque-estacao">Pinheiros</div>
+                  </div>
+                </div>
+                <div class="destaque-pontos">1 atraso • 15 lançamentos</div>
+              </div>
+
+              <div class="destaque-item">
+                <div class="destaque-esq">
+                  <span class="destaque-medalha">🥉</span>
+                  <div>
+                    <div class="destaque-nome">Ana Souza</div>
+                    <div class="destaque-estacao">Grajaú</div>
+                  </div>
+                </div>
+                <div class="destaque-pontos">1 atraso • 14 lançamentos</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- POPUP APROVAR/REPROVAR -->
+  <div id="popup-bg" class="popup-bg">
+    <div class="popup-card">
+      <h3 id="popup-titulo">Confirmação</h3>
+      <p id="popup-msg">Tem certeza?</p>
+
+      <div class="popup-acoes">
+        <button class="popup-btn cancelar" id="btnCancelar">Cancelar</button>
+        <button class="popup-btn confirmar" id="btnConfirmar">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let popupAcao = null;
+    let linhaSelecionada = null;
+
+    const popup = document.getElementById("popup-bg");
+    const btnConfirmar = document.getElementById("btnConfirmar");
+    const btnCancelar = document.getElementById("btnCancelar");
+
+    const tituloPopup = document.getElementById("popup-titulo");
+    const msgPopup = document.getElementById("popup-msg");
+
+    /* Ativação dos botões Aprovar / Reprovar */
+    document.querySelectorAll(".btn-mini.aprovar").forEach(btn => {
+      btn.addEventListener("click", () => abrirPopup("aprovar", btn));
+    });
+
+    document.querySelectorAll(".btn-mini.reprovar").forEach(btn => {
+      btn.addEventListener("click", () => abrirPopup("reprovar", btn));
+    });
+
+    /* ABRIR POPUP */
+    function abrirPopup(acao, botao) {
+      popupAcao = acao;
+      linhaSelecionada = botao.closest("tr");
+
+      tituloPopup.textContent = acao === "aprovar" ? "Aprovar Solicitação" : "Reprovar Solicitação";
+      msgPopup.textContent = acao === "aprovar"
+        ? "Tem certeza que deseja aprovar esta solicitação?"
+        : "Tem certeza que deseja reprovar esta solicitação?";
+
+      popup.style.display = "flex";
+    }
+
+    /* FECHAR */
+    btnCancelar.addEventListener("click", () => {
+      popup.style.display = "none";
+    });
+
+    /* CONFIRMAR */
+    btnConfirmar.addEventListener("click", async () => {
+
+      // Aqui você vai integrar com o backend futuramente:
+      // await fetch("/api/decisao", { method:"POST", body: JSON.stringify({ acao: popupAcao }) })
+
+      const statusCell = linhaSelecionada.querySelector("td:nth-child(5)");
+
+      if (popupAcao === "aprovar") {
+        statusCell.innerHTML = '<span class="badge-status aprovado">Aprovado</span>';
+      } else {
+        statusCell.innerHTML = '<span class="badge-status pendente" style="color:#f87171;border-color:#f87171;">Reprovado</span>';
+      }
+
+      popup.style.display = "none";
+    });
+  </script>
+</body>
+
+</html>

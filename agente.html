@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>BH Controle - Painel do Agente</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --bg-body: #020617;
+      --bg-gradient: radial-gradient(circle at 0% 0%, #1f2937 0, #020617 35%, #020014 100%);
+      --bg-sidebar: radial-gradient(circle at 0% 0%, #111827 0, #020617 55%, #020014 100%);
+      --bg-card: rgba(15, 23, 42, 0.9);
+      --bg-card-soft: rgba(15, 23, 42, 0.8);
+      --border-soft: rgba(148, 163, 184, 0.18);
+
+      --accent: #7c3aed;
+      /* roxo neon */
+      --accent-soft: rgba(124, 58, 237, 0.22);
+      --accent-strong: #4f46e5;
+      /* indigo */
+      --accent-blue: #38bdf8;
+      --accent-green: #22c55e;
+
+      --text-main: #f9fafb;
+      --text-soft: #9ca3af;
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-deep: 0 28px 60px rgba(15, 23, 42, 0.95);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+    }
+
+    /* ===== Layout base ===== */
+    .layout {
+      display: flex;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* luz de fundo decorativa */
+    .layout::before {
+      content: "";
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.23), transparent 70%);
+      top: -160px;
+      right: -120px;
+      pointer-events: none;
+      filter: blur(2px);
+      z-index: -1;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid rgba(15, 23, 42, 0.9);
+      padding: 22px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: 12px 0 40px rgba(15, 23, 42, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 30% 0%, #38bdf8, #4f46e5 55%, #111827 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow:
+        0 0 0 1px rgba(148, 163, 184, 0.25),
+        0 18px 45px rgba(15, 23, 42, 0.95);
+    }
+
+    .logo-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-titulo {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .menu-btn,
+    .menu-btn-link {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .menu-btn span.icone,
+    .menu-btn-link span.icone {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .menu-btn.ativo,
+    .menu-btn-link.ativo {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(56, 189, 248, 0.2));
+      border-color: rgba(129, 140, 248, 0.7);
+      color: var(--text-main);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.95);
+    }
+
+    .menu-btn:hover:not(.ativo),
+    .menu-btn-link:hover:not(.ativo) {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(31, 41, 55, 0.9);
+      color: #e5e7eb;
+    }
+
+    .user-box {
+      margin-top: auto;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 0% 0%, rgba(34, 197, 94, 0.3), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 1);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid rgba(34, 197, 94, 0.9);
+      background: #022c22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #bbf7d0;
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-info .nome {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .user-info .cargo {
+      font-size: 11px;
+      color: #d1fae5;
+    }
+
+    /* ===== Conteúdo principal ===== */
+    .conteudo {
+      flex: 1;
+      padding: 20px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .topo-esquerda h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .topo-esquerda p {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .pill-status {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      font-size: 11px;
+      color: #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: radial-gradient(circle at 0% 0%, rgba(22, 163, 74, 0.4), rgba(15, 23, 42, 0.98));
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 1);
+    }
+
+    .pill-status .bolinha {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    /* ===== Cards topo ===== */
+    .cards-topo {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.3fr);
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-deep);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(124, 58, 237, 0.22), transparent 60%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .card-conteudo {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-titulo {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-titulo .ponto {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #38bdf8, #4f46e5);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+    }
+
+    .card-valor {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .card-legenda {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .acoes-rapidas {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primario {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at 0% 0%, #38bdf8, #4f46e5);
+      color: #f9fafb;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 1);
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primario span.icone {
+      font-size: 16px;
+      display: inline-flex;
+    }
+
+    .btn-primario:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 1);
+    }
+
+    .btn-secundario {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .card-badges {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+    }
+
+    .badge.verde {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.14);
+    }
+
+    /* Card resumo do mês */
+    .status-mes-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .status-label {
+      color: var(--text-soft);
+    }
+
+    .status-valor {
+      font-weight: 500;
+    }
+
+    .status-barra {
+      margin-top: 10px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      overflow: hidden;
+    }
+
+    .status-barra-preenchida {
+      width: 78%;
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #38bdf8, #4f46e5);
+    }
+
+    /* ===== Grid principal ===== */
+    .grid-principal {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .card-full {
+      background: var(--bg-card-soft);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-deep);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-full::before {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background: radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.18), transparent 60%);
+      pointer-events: none;
+    }
+
+    .card-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-header h3 {
+      font-size: 15px;
+    }
+
+    .card-header span {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.75);
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    /* Tabela */
+    .tabela {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tabela thead {
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .tabela th,
+    .tabela td {
+      padding: 8px 7px;
+      text-align: left;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .tabela th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+    }
+
+    .tabela tbody tr:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .badge-status {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-status.pendente {
+      background: rgba(250, 204, 21, 0.15);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.7);
+    }
+
+    .badge-status.aprovado {
+      background: rgba(22, 163, 74, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(22, 163, 74, 0.8);
+    }
+
+    .badge-status.recusado {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.8);
+    }
+
+    /* Desempenho */
+    .ranking-pessoal {
+      position: relative;
+      z-index: 1;
+      margin-top: 6px;
+      padding: 10px 10px 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at 0% 0%, rgba(129, 140, 248, 0.3), rgba(15, 23, 42, 0.96));
+    }
+
+    .ranking-pessoal-topo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ranking-posicao {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      background: rgba(17, 24, 39, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .ranking-textos {
+      font-size: 13px;
+    }
+
+    /* ===== Minhas Solicitações ===== */
+    #minhasSolicitacoes {
+      margin-top: 16px;
+    }
+
+    /* ===== Nav inferior (mobile) ===== */
+    .nav-inferior {
+      margin-top: 14px;
+      display: none;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      padding: 6px;
+    }
+
+    .nav-inferior-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .nav-inferior-btn {
+      flex: 1;
+      padding: 6px 4px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .nav-inferior-btn span.icone {
+      font-size: 15px;
+    }
+
+    .nav-inferior-btn.ativo {
+      background: rgba(79, 70, 229, 0.25);
+      color: #e5edff;
+    }
+
+    .vm-info {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      font-size: 11px;
+      color: #ffffff;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      font-weight: 500;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ===== Responsivo ===== */
+    @media (max-width: 960px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+      }
+
+      .menu {
+        flex: 1;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .menu-btn,
+      .menu-btn-link {
+        flex: 1 1 48%;
+        font-size: 12px;
+      }
+
+      .user-box {
+        display: none;
+      }
+
+      .conteudo {
+        padding: 14px 14px 22px;
+      }
+
+      .cards-topo {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-principal {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inferior {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .pill-status {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">⏱️</div>
+        <div class="logo-text">
+          <h1>BH Controle</h1>
+          <span>Painel do Agente</span>
+        </div>
+      </div>
+
+      <div class="menu">
+        <span class="menu-titulo">Navegação</span>
+
+        <button class="menu-btn ativo">
+          <span class="icone">🏠</span>
+          Meu painel
+        </button>
+
+        <a href="bh.html" class="menu-btn-link">
+          <span class="icone">➕</span>
+          Solicitar Folga / Hora Extra
+        </a>
+
+        <button class="menu-btn" id="btnHistorico">
+          <span class="icone">🧾</span>
+          Minhas Solicitações
+        </button>
+
+        <button class="menu-btn">
+          <span class="icone">👤</span>
+          Meu perfil
+        </button>
+      </div>
+
+      <div class="user-box">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="nome">Agente Operacional</div>
+          <div class="cargo">Estação Centro</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="conteudo">
+
+      <div class="topo">
+        <div class="topo-esquerda">
+          <h2>Olá, Aline! 👋</h2>
+          <p>Acompanhe seu banco de horas e suas solicitações.</p>
+        </div>
+        <div class="pill-status">
+          <span class="bolinha"></span>
+          Disciplina: 96%
+        </div>
+      </div>
+
+      <!-- Cards topo -->
+      <section class="cards-topo">
+
+        <!-- Card saldo -->
+        <article class="card">
+          <div class="vm-info">VM-L9</div>
+          <div class="card-conteudo">
+
+            <div class="card-titulo">
+              <span class="ponto"></span>
+              Saldo de banco de horas
+            </div>
+
+            <div class="card-valor">+ 12h 30min</div>
+
+            <div class="card-legenda">
+              Considerando horas extras e compensações aprovadas.
+            </div>
+
+            <div class="acoes-rapidas">
+              <a href="bh.html" class="btn-primario">
+                <span class="icone">➕</span>
+                Solicitar Folga / Hora Extra
+              </a>
+
+              <a href="#" class="btn-secundario">
+                <span class="icone">📄</span>
+                Ver extrato detalhado
+              </a>
+            </div>
+
+            <div class="card-badges">
+              <span class="badge verde">Nenhuma pendência crítica</span>
+              <span class="badge">Você pode compensar até 10h este mês</span>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- Card resumo do mês -->
+        <article class="card">
+          <div class="card-conteudo">
+            <div class="card-titulo">
+              <span class="ponto"></span>
+              Resumo do mês
+            </div>
+
+            <div class="status-mes-lista">
+              <div class="status-item">
+                <span class="status-label">Solicitações enviadas</span>
+                <span class="status-valor">14</span>
+              </div>
+
+              <div class="status-item">
+                <span class="status-label">Aprovadas</span>
+                <span class="status-valor">11</span>
+              </div>
+
+              <div class="status-item">
+                <span class="status-label">Pendentes</span>
+                <span class="status-valor">3</span>
+              </div>
+            </div>
+
+            <div class="status-barra">
+              <div class="status-barra-preenchida"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Histórico e desempenho -->
+      <section class="grid-principal">
+
+        <article class="card-full">
+          <div class="card-header">
+            <div>
+              <h3>Meus últimos lançamentos</h3>
+              <span>Histórico recente.</span>
+            </div>
+            <div class="pill">Últimos 10 registros</div>
+          </div>
+
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Horas</th>
+                <th>Motivo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>19/11/2025</td>
+                <td>Extra</td>
+                <td>2h</td>
+                <td>Plantão horário de pico</td>
+                <td><span class="badge-status pendente">Pendente</span></td>
+              </tr>
+              <tr>
+                <td>17/11/2025</td>
+                <td>Compensação</td>
+                <td>1h30</td>
+                <td>Saída antecipada</td>
+                <td><span class="badge-status aprovado">Aprovado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card-full">
+          <div class="card-header">
+            <div>
+              <h3>Meu desempenho na estação</h3>
+              <span>Comparativo local</span>
+            </div>
+            <div class="pill">Novembro/2025</div>
+          </div>
+
+          <div class="ranking-pessoal">
+            <div class="ranking-pessoal-topo">
+              <div class="ranking-posicao">2º</div>
+              <div class="ranking-textos">
+                <strong>2º lugar na Estação Centro</strong><br>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Minhas Solicitações -->
+      <section id="minhasSolicitacoes" class="card-full">
+        <div class="card-header">
+          <div>
+            <h3>Minhas Solicitações</h3>
+            <span>Veja rapidamente o status das suas solicitações.</span>
+          </div>
+        </div>
+
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Tipo</th>
+              <th>Horas</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="listaSolicitacoes">
+            <!-- Aqui futuramente entra o conteúdo dinâmico/localStorage -->
+            <tr>
+              <td>19/11/2025</td>
+              <td>Extra</td>
+              <td>2h</td>
+              <td><span class="badge-status pendente">Pendente</span></td>
+            </tr>
+            <tr>
+              <td>17/11/2025</td>
+              <td>Compensação</td>
+              <td>1h30</td>
+              <td><span class="badge-status aprovado">Aprovado</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Nav inferior (mobile) -->
+      <nav class="nav-inferior">
+        <div class="nav-inferior-inner">
+
+          <button class="nav-inferior-btn ativo">
+            <span class="icone">🏠</span>
+            <span>Início</span>
+          </button>
+
+          <a href="bh.html" class="nav-inferior-btn">
+            <span class="icone">➕</span>
+            <span>Solicitar</span>
+          </a>
+
+          <button class="nav-inferior-btn" id="navHistorico">
+            <span class="icone">🧾</span>
+            <span>Minhas Solicitações</span>
+          </button>
+
+          <button class="nav-inferior-btn">
+            <span class="icone">👤</span>
+            <span>Perfil</span>
+          </button>
+
+        </div>
+      </nav>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
+  <script>
+    // Rolagem suave para "Minhas Solicitações"
+    const btnHist = document.getElementById("btnHistorico");
+    const navHist = document.getElementById("navHistorico");
+    const secHist = document.getElementById("minhasSolicitacoes");
+
+    function rolarParaHistorico() {
+      if (!secHist) return;
+      secHist.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (btnHist) btnHist.addEventListener("click", rolarParaHistorico);
+    if (navHist) navHist.addEventListener("click", rolarParaHistorico);
+
+    // Carregar solicitações do Supabase
+    const supabase = window.supabaseClient;
+    async function carregarSolicitacoes() {
+      const tabela = document.getElementById("listaSolicitacoes");
+      if (!tabela) return;
+
+      const matricula = (localStorage.getItem("matriculaAtual") || "").trim();
+
+      const { data, error } = await supabase
+        .from("solicitacoes")
+        .select("*")
+        .ilike("matricula", matricula || "%")
+        .order("criado_em", { ascending: false });
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      tabela.innerHTML = "";
+
+      (data || []).forEach(item => {
+        const tr = document.createElement("tr");
+        const dataFormatada = item.data ? item.data.split("-").reverse().join("/") : "";
+
+        let classeStatus = "pendente";
+        if (item.status === "aprovado") classeStatus = "aprovado";
+        if (item.status === "recusado") classeStatus = "recusado";
+
+        tr.innerHTML = `
+          <td>${dataFormatada}</td>
+          <td>${item.tipo || ""}</td>
+          <td>${item.horas || ""}</td>
+          <td><span class="badge-status ${classeStatus}">${item.status}</span></td>
+        `;
+
+        tabela.appendChild(tr);
+      });
+    }
+
+    window.addEventListener("load", carregarSolicitacoes);
+  </script>
+</body>
+
+</html>
